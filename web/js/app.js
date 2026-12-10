@@ -33,6 +33,11 @@ const ICON = {
   card: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>`,
   wallet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5.5A2.5 2.5 0 0 1 3 17.5v-10Z"/><path d="M16 12.5h3"/></svg>`,
   bank: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M19 10v8M9 10v8M15 10v8"/><path d="M3 20h18"/></svg>`,
+  chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>`,
+  seat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h6a3 3 0 0 1 3 3v8H7z"/><path d="M7 15h11a2 2 0 0 1 2 2v3"/><path d="M4 20v-6"/></svg>`,
+  ticket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v1a2.5 2.5 0 0 0 0 5v1A2.5 2.5 0 0 1 18.5 18h-13A2.5 2.5 0 0 1 3 15.5v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 8v1M13 12v1M13 16v1"/></svg>`,
+  refund: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>`,
+  cabin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M6 7h4M6 12h4M6 17h4M14 7h4M14 12h4M14 17h4"/></svg>`,
 };
 
 let holdTimer = null;
@@ -158,49 +163,49 @@ async function viewHome() {
     <section class="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <h1>Book Flights Seamlessly<br/><em>Across the Globe</em></h1>
+          <h1>Book Flights Seamlessly<br/>Across the Globe</h1>
           <p>Search live availability, pick your seat and pay in one short flow, on the SkyPort network.</p>
-          <div class="hero-stats">
-            <div><b>8</b> airports</div>
-            <div><b>200</b> flights in the next 10 days</div>
-            <div><b>3</b> cabin classes</div>
-          </div>
         </div>
-        <svg class="hero-plane" viewBox="0 0 400 240" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe4ff"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="205" cy="212" rx="150" ry="13" fill="#031b40" opacity=".16"/>
-          <path d="M92 128c-16 2-27 10-27 18 0 7 9 12 24 12l52-3 60 62c3 3 7 4 11 3l17-5c5-2 7-8 4-13l-38-48 62-5c30-2 56-13 68-30 8-11 3-25-10-29-14-4-35-2-58 5l-58 19-52-14c-6-2-12 0-15 5l-9 14c-3 5 0 11 6 12l37 8-74 4Z" fill="url(#body)"/>
-          <path d="M146 118l-30-9c-5-2-10 0-13 4l-6 9 52 5" fill="#a9cbf7"/>
-          <circle cx="236" cy="112" r="7" fill="#7fb0ee"/><circle cx="262" cy="107" r="7" fill="#7fb0ee"/>
-          <circle cx="288" cy="102" r="7" fill="#7fb0ee"/><circle cx="314" cy="98" r="7" fill="#7fb0ee"/>
-        </svg>
+        <div class="search-shell">
+          <form class="search-card" id="search-form">
+            <div class="search-grid">
+              <div class="field"><label for="from">From</label><select id="from">${options("CAI")}</select></div>
+              <div class="field"><label for="to">To</label><select id="to">${options("DXB")}</select></div>
+              <div class="field"><label for="date">Departure</label><input type="date" id="date" value="${tomorrow()}" min="${tomorrow()}"/></div>
+              <div class="field"><label for="pax">Passengers</label>
+                <select id="pax">${[1, 2, 3, 4].map((n) => `<option value="${n}">${n} adult${n > 1 ? "s" : ""}</option>`).join("")}</select>
+              </div>
+              <div class="field"><label for="cabin">Cabin</label>
+                <select id="cabin">
+                  <option value="ECONOMY">Economy</option>
+                  <option value="BUSINESS">Business</option>
+                  <option value="FIRST">First</option>
+                </select>
+              </div>
+              <button class="btn-search" type="submit">Search Flights</button>
+            </div>
+          </form>
+        </div>
+        <div class="feature-row">
+          <a class="feature-card" href="#/flights">
+            <span class="fc-icon">${ICON.seat}</span>
+            <span><span class="fc-title">Live seat map</span><span class="fc-text">Every flight shows its real seat map, cabin by cabin.</span></span>
+          </a>
+          <a class="feature-card" href="#/bookings">
+            <span class="fc-icon">${ICON.ticket}</span>
+            <span><span class="fc-title">Instant e-ticket</span><span class="fc-text">Boarding pass and e-ticket issue as soon as payment clears.</span></span>
+          </a>
+          <a class="feature-card" href="#/bookings">
+            <span class="fc-icon">${ICON.refund}</span>
+            <span><span class="fc-title">Refunds by fare rule</span><span class="fc-text">Cancel 72h ahead for 90% back, 50% inside 72h, none inside 24h.</span></span>
+          </a>
+          <a class="feature-card" href="#/flights">
+            <span class="fc-icon">${ICON.cabin}</span>
+            <span><span class="fc-title">Three cabins</span><span class="fc-text">Economy, business and first, each priced per class.</span></span>
+          </a>
+        </div>
       </div>
     </section>
-
-    <div class="wrap search-shell">
-      <form class="search-card" id="search-form">
-        <div class="search-grid">
-          <div class="field"><label>From</label><select id="from">${options("CAI")}</select></div>
-          <div class="field"><label>To</label><select id="to">${options("DXB")}</select></div>
-          <div class="field"><label>Departure</label><input type="date" id="date" value="${tomorrow()}" min="${tomorrow()}"/></div>
-          <div class="field"><label>Passengers</label>
-            <select id="pax">${[1, 2, 3, 4].map((n) => `<option value="${n}">${n} adult${n > 1 ? "s" : ""}</option>`).join("")}</select>
-          </div>
-          <div class="field"><label>Cabin</label>
-            <select id="cabin">
-              <option value="ECONOMY">Economy</option>
-              <option value="BUSINESS">Business</option>
-              <option value="FIRST">First</option>
-            </select>
-          </div>
-          <button class="btn-search" type="submit">Search Flights</button>
-        </div>
-      </form>
-    </div>
 
     <section class="wrap section">
       <div class="section-head">
@@ -214,14 +219,12 @@ async function viewHome() {
               (min, f) => (!min || f.price_per_seat < min.price_per_seat ? f : min),
               null
             );
-            const line = cheapest
-              ? `From ${fmtMoney(cheapest.price_per_seat)} - ${dur(cheapest.duration_minutes)}`
-              : "See fares";
             return `
-          <a class="panel" style="padding:16px;display:block" href="#/results?origin=${o}&destination=${d}&date=${tomorrow()}&class=ECONOMY&pax=1">
-            <div style="font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase">${o} - ${d}</div>
-            <div style="font-weight:700;font-size:15px;margin:6px 0 4px">${label}</div>
-            <div style="font-size:12.5px;color:var(--muted)">${line}</div>
+          <a class="route-card" href="#/results?origin=${o}&destination=${d}&date=${tomorrow()}&class=ECONOMY&pax=1">
+            <span class="rc-code">${o} ${ICON.arrow} ${d}</span>
+            <span class="rc-city">${label}</span>
+            <span class="rc-fare">${cheapest ? "From " + fmtMoney(cheapest.price_per_seat) : "See fares"}</span>
+            <span class="rc-meta">${cheapest ? dur(cheapest.duration_minutes) + " non-stop" : "Daily departures"}</span>
           </a>`;
           })
           .join("")}
@@ -363,19 +366,17 @@ async function viewResults(params) {
         <article class="flight-card">
           <div class="airline-mark">${ICON.plane}</div>
           <div class="flight-main">
-            <div class="times"><span>${fmtTime(f.departure_time)}</span><span class="arrow"></span><span>${fmtTime(f.arrival_time)}</span></div>
+            <div class="times"><span>${fmtTime(f.departure_time)}</span><span class="times-arrow">&#8594;</span><span>${fmtTime(f.arrival_time)}</span></div>
             <div class="flight-meta">
-              <span>${f.origin.code} to ${f.destination.code}</span>
-              <span class="pill">${dur(f.duration_minutes)}</span>
-              <span class="pill">${f.seat_class.charAt(0) + f.seat_class.slice(1).toLowerCase()}</span>
-              <span>${f.seats_left} seats left</span>
+              <span>Non-stop</span><span class="dot">&middot;</span><span>${dur(f.duration_minutes)}</span><span class="dot">&middot;</span><span>${f.flight_number}</span><span class="dot">&middot;</span><span>${f.seats_left} seats left</span>
+              <span class="pill">${f.seat_class.charAt(0).toUpperCase() + f.seat_class.slice(1).toLowerCase()}</span>
             </div>
           </div>
           <div class="flight-price">
             <div class="amount">${fmtMoney(f.price_per_seat)}</div>
             <div class="per">per passenger, before tax</div>
           </div>
-          <button class="btn-select" data-flight="${f.flight_id}">Select ${ICON.arrow}</button>
+          <button class="btn-select btn-chev" data-flight="${f.flight_id}" aria-label="Select this flight">${ICON.chevron}</button>
         </article>`
           )
           .join("")
@@ -458,7 +459,7 @@ async function viewFlight(flightId, params) {
   const rowsHtml = (() => {
     const byClass = {};
     seats.forEach((s) => (byClass[s.seat_class] = byClass[s.seat_class] || []).push(s));
-    let html = '<div class="seat-map">';
+    let html = '<div class="seat-map"><div class="seat-nose"></div>';
     ["FIRST", "BUSINESS", "ECONOMY"].forEach((cls) => {
       const list = byClass[cls];
       if (!list || !list.length) return;
@@ -471,7 +472,8 @@ async function viewFlight(flightId, params) {
       Object.keys(rows)
         .sort((a, b) => Number(a) - Number(b))
         .forEach((row) => {
-          html += `<div class="seat-row-num">${row}</div>`;
+          html += '<div class="seat-row">';
+          html += `<span class="seat-row-num">${row}</span>`;
           rows[row]
             .sort((a, b) => a.seat_number.localeCompare(b.seat_number))
             .forEach((s, index) => {
@@ -479,6 +481,7 @@ async function viewFlight(flightId, params) {
               if (index === 3) html += '<span class="aisle"></span>';
               html += seatBtn(s);
             });
+          html += "</div>";
         });
     });
     return html + "</div>";
@@ -530,18 +533,24 @@ async function viewFlight(flightId, params) {
           <div class="seat-map-scroll">${rowsHtml}</div>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">Booking summary</div>
-          <div class="panel-body">
-            <div id="seat-chips" class="form-hint" style="margin:0 0 10px">No seat selected yet</div>
-            <div id="summary-lines"></div>
-            <div class="pay-methods">
-              <div class="pay-method active">${ICON.card} Credit card</div>
-              <div class="pay-method" style="opacity:.6">${ICON.wallet} Wallet <span class="soon">soon</span></div>
-              <div class="pay-method" style="opacity:.6">${ICON.bank} Bank transfer <span class="soon">soon</span></div>
+        <div class="side-col">
+          <div class="panel">
+            <div class="panel-head">Payment method</div>
+            <div class="panel-body">
+              <div class="pay-methods">
+                <div class="pay-method active">${ICON.card} Credit card</div>
+              </div>
+              <div class="form-hint" style="margin-top:10px">Payment is simulated in this demo: the card goes through the SkyPort gateway.</div>
             </div>
-            <button class="btn-primary" id="continue" disabled>Continue to payment</button>
-            <div class="form-hint" style="text-align:center;margin-top:10px">Seats are held for 15 minutes once you continue.</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">Summary</div>
+            <div class="panel-body">
+              <div id="seat-chips" class="seat-chips">No seat selected yet</div>
+              <div id="summary-lines"></div>
+              <button class="btn-primary" id="continue" disabled>Continue to payment</button>
+              <div class="form-hint" style="text-align:center;margin-top:10px">Seats are held for 15 minutes once you continue.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -565,7 +574,7 @@ async function viewFlight(flightId, params) {
     const total = Math.round((subtotal + taxes + fees) * 100) / 100;
     $("#seat-chips").innerHTML = chosen.length
       ? chosen
-          .map((s) => `<span style="display:inline-block;background:#e8f1fe;border:1px solid #d6e4fb;border-radius:20px;padding:2px 10px;margin-right:6px;font-size:12px;font-weight:600">${s.number}</span>`)
+          .map((s) => `<span class="seat-chip">${s.number}</span>`)
           .join("")
       : "No seat selected yet";
     $("#summary-lines").innerHTML = `
@@ -650,7 +659,7 @@ async function viewPay(ref) {
         <div class="step"><span class="num">4</span> E-ticket</div>
       </div>
 
-      <div class="booking-layout" style="grid-template-columns:1fr 340px">
+      <div class="booking-layout pay-layout">
         <div class="panel">
           <div class="panel-head">Card details <span id="hold-timer" style="font-weight:400;font-size:12.5px"></span></div>
           <div class="panel-body">
@@ -658,7 +667,7 @@ async function viewPay(ref) {
             <form id="pay-form">
               <div class="form-row"><label>Card number</label><input id="card" inputmode="numeric" placeholder="4111 1111 1111 1111" value="4111 1111 1111 1111"/></div>
               <div class="form-row"><label>Name on card</label><input id="holder" value="${esc(booking.passenger_name || API.user().full_name)}"/></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="form-grid">
                 <div class="form-row"><label>Expiry</label><input id="exp" placeholder="MM/YY" value="12/28"/></div>
                 <div class="form-row"><label>CVC</label><input id="cvc" placeholder="123" value="123"/></div>
               </div>
@@ -728,9 +737,9 @@ async function viewDone(ref) {
         <p>Booking <b>${booking.booking_ref}</b> is confirmed and the e-ticket is in your account.</p>
       </div>
       ${boardingPass(booking, booking.seats[0], booking.tickets[0] ? booking.tickets[0].ticket_no : "")}
-      <div style="display:flex;gap:12px;justify-content:center;margin-top:22px">
+      <div class="cta-row">
         <a class="btn-secondary" href="#/bookings">My bookings</a>
-        <a class="btn-select" href="#/ticket/${booking.booking_ref}">View e-ticket ${ICON.arrow}</a>
+        <a class="btn-select" href="#/ticket/${booking.booking_ref}">View e-ticket ${ICON.chevron}</a>
       </div>
     </div>
   `);
@@ -784,7 +793,7 @@ async function viewTicket(ref) {
       ${booking.seats
         .map((seat, index) => boardingPass(booking, seat, booking.tickets[index] ? booking.tickets[index].ticket_no : ""))
         .join("")}
-      <div style="display:flex;gap:12px;justify-content:center;margin-top:22px">
+      <div class="cta-row">
         <a class="btn-secondary" href="#/bookings">Back to my bookings</a>
       </div>
     </div>
@@ -902,7 +911,7 @@ async function viewRegister(params) {
           <div class="form-row"><label>Email</label><input id="email" type="email" required/></div>
           <div class="form-row"><label>Password</label><input id="password" type="password" minlength="8" required/>
             <div class="form-hint">At least 8 characters.</div></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-grid">
             <div class="form-row"><label>Passport number</label><input id="passport" placeholder="A12345678"/></div>
             <div class="form-row"><label>Phone</label><input id="phone" placeholder="+20..."/></div>
           </div>
@@ -1052,7 +1061,7 @@ async function viewAdmin() {
             <div class="panel-body">
               <form id="flight-form">
                 <div class="form-row"><label>Flight number</label><input id="f-number" placeholder="SP900" required/></div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="form-grid">
                   <div class="form-row"><label>From</label><select id="f-origin">${airportOptions("CAI")}</select></div>
                   <div class="form-row"><label>To</label><select id="f-dest">${airportOptions("DXB")}</select></div>
                 </div>
