@@ -445,4 +445,13 @@ def _booking_dict(conn, row):
 
 
 # the web front end is a static single-page app served by the same server
-app.mount("/app", StaticFiles(directory=WEB_DIR, html=True), name="web")
+class _FreshStaticFiles(StaticFiles):
+    """Static files with revalidation headers so a cached browser picks up a new build."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        return response
+
+
+app.mount("/app", _FreshStaticFiles(directory=WEB_DIR, html=True), name="web")
