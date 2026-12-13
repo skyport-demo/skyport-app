@@ -210,7 +210,7 @@ async function viewHome() {
     <section class="wrap section">
       <div class="section-head">
         <h2>Popular routes</h2>
-        <p>One-way fares, taxes added at checkout</p>
+        <p>One-way fares, the total is the sum of the seat fares</p>
       </div>
       <div class="routes-grid">
         ${routes
@@ -374,7 +374,7 @@ async function viewResults(params) {
           </div>
           <div class="flight-price">
             <div class="amount">${fmtMoney(f.price_per_seat)}</div>
-            <div class="per">per passenger, before tax</div>
+            <div class="per">per passenger</div>
           </div>
           <button class="btn-select btn-chev" data-flight="${f.flight_id}" aria-label="Select this flight">${ICON.chevron}</button>
         </article>`
@@ -569,9 +569,7 @@ async function viewFlight(flightId, params) {
   const refreshSummary = () => {
     const chosen = Array.from(selected.values());
     const subtotal = chosen.reduce((sum, s) => sum + priceFor(s.cls), 0);
-    const taxes = Math.round(subtotal * 0.14 * 100) / 100;
-    const fees = 300 * chosen.length;
-    const total = Math.round((subtotal + taxes + fees) * 100) / 100;
+    const total = Math.round(subtotal * 100) / 100;
     $("#seat-chips").innerHTML = chosen.length
       ? chosen
           .map((s) => `<span class="seat-chip">${s.number}</span>`)
@@ -579,8 +577,6 @@ async function viewFlight(flightId, params) {
       : "No seat selected yet";
     $("#summary-lines").innerHTML = `
       <div class="summary-line"><span>Seat fare${chosen.length > 1 ? "s" : ""} (${chosen.length})</span><span>${fmtMoney(subtotal)}</span></div>
-      <div class="summary-line"><span>Taxes (14%)</span><span>${fmtMoney(taxes)}</span></div>
-      <div class="summary-line"><span>Service fee (300 x ${chosen.length})</span><span>${fmtMoney(fees)}</span></div>
       <div class="summary-line total"><span>Total</span><span>${fmtMoney(total)}</span></div>`;
     $("#continue").disabled = !API.user() || chosen.length === 0;
   };

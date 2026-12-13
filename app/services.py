@@ -7,8 +7,6 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 HOLD_MINUTES = 15
-TAX_RATE = 0.14              # 14% sales tax on the fare
-SERVICE_FEE_PER_SEAT = 300.0  # flat airport/booking fee per seat, EGP
 REFUND_RULES = [(72, 0.90), (24, 0.50), (0, 0.0)]  # hours before departure -> refund share
 
 
@@ -66,7 +64,11 @@ def release_expired_holds(conn) -> int:
 
 
 def quote(conn, flight_id: int, seat_ids):
-    """Price a set of seats: base fare x class multiplier + tax + service fee."""
+    """Price a set of seats: base fare x class multiplier.
+
+    The booking total is the sum of the seat fares. There is no tax and no
+    per-seat service fee, which is what the SRS and the diagrams specify.
+    """
     flight = conn.execute(
         "SELECT * FROM flights WHERE flight_id = ?", (flight_id,)
     ).fetchone()
@@ -110,14 +112,10 @@ def quote(conn, flight_id: int, seat_ids):
             }
         )
     subtotal = round(subtotal, 2)
-    taxes = round(subtotal * TAX_RATE, 2)
-    fees = round(SERVICE_FEE_PER_SEAT * len(lines), 2)
     return {
         "seats": lines,
         "subtotal": subtotal,
-        "taxes": taxes,
-        "fees": fees,
-        "total": round(subtotal + taxes + fees, 2),
+        "total": subtotal,
         "currency": "EGP",
     }
 
